@@ -177,6 +177,18 @@
 			"type": "intervention",
 			"url": "https://vote-obtaining-ranking-crops.trycloudflare.com/",
 			"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36"
+		},
+		{
+			"age": 59798,
+			"body": {
+				"blockedURL": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+				"destination": "image",
+				"disposition": "enforce",
+				"type": "corp"
+			},
+			"type": "coep",
+			"url": "https://arms-easily-tested-cafe.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		}
 	],
 	"headersDistinct": {

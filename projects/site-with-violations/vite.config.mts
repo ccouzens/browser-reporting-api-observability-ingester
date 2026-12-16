@@ -15,7 +15,8 @@ export default defineConfig({
 			"Connection-Allowlist-Report-Only":
 				"(response-origin); report-to=default",
 			"Content-Security-Policy":
-				"img-src 'self' https://www.gstatic.com; report-to default",
+				"img-src 'self' https://www.gstatic.com https://ichef.bbci.co.uk/; report-to default",
+			"Cross-Origin-Embedder-Policy": 'require-corp; report-to="default"',
 			"Integrity-Policy-Report-Only":
 				"blocked-destinations=(script style), endpoints=(default)",
 			NEL: JSON.stringify({
