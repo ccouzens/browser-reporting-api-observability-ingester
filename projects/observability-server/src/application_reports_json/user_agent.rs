@@ -4,11 +4,13 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use user_agent_classifier::{Classification, parse};
 use yoke::{Yoke, Yokeable};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Yokeable)]
-struct YokedClassification<'a>(Classification<'a>);
+#[derive(Debug, Clone, Copy, Yokeable)]
+struct YokedClassification<'a>(Classification<&'a str>);
 
 /**
 A `User-Agent` header value that preserves the original string for JSON
+serialization while eagerly parsing [`Classification`] upon creation, yoking the
+zero-copy [`Classification`] directly to its backing `String`.
 
 - <https://w3c.github.io/reporting/#report-user-agent>
 - <https://www.w3.org/TR/reporting-1/#report-user-agent>
@@ -17,7 +19,8 @@ pub struct UserAgent(Yoke<YokedClassification<'static>, String>);
 
 impl UserAgent {
     /**
-    Creates a new [`UserAgent`] and immediately parses its [`Classification`].
+    Creates a new [`UserAgent`] and immediately parses its [`Classification`]
+    borrowing directly from the owned `String`.
     */
     pub fn new(raw: impl Into<String>) -> Self {
         Self(Yoke::attach_to_cart(raw.into(), |s| {
@@ -35,7 +38,7 @@ impl UserAgent {
     /**
     Returns the pre-parsed [`Classification`] for this `User-Agent`.
     */
-    pub fn classification(&self) -> &Classification<'_> {
+    pub fn classification(&self) -> &Classification<&'_ str> {
         &self.0.get().0
     }
 }
@@ -96,7 +99,7 @@ impl Serialize for UserAgent {
 
 #[cfg(test)]
 mod tests {
-    use user_agent_classifier::{Browser, Engine, ReportedPlatform};
+    use user_agent_classifier::{Browser, BrowserName, Engine, EngineName, Platform, PlatformName};
 
     use super::*;
 
@@ -108,20 +111,31 @@ mod tests {
             ua.as_str(),
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
         );
-        assert_eq!(
+        assert!(matches!(
             *ua.classification(),
             Classification {
                 is_mobile: false,
                 is_webview: false,
                 is_bot: false,
-                reported_platform: ReportedPlatform::Linux,
-                engine: Engine::Blink { major: 156 },
-                browser: Some(Browser {
-                    name: "Chrome",
-                    version: Some((156, 0)),
+                platform: Some(Platform {
+                    name: PlatformName::Linux,
+                    version: None,
+                    is_version_frozen: false,
+                    ..
                 }),
+                engine: Some(Engine {
+                    name: EngineName::Blink,
+                    version: Some((156, 0, 0)),
+                    ..
+                }),
+                browser: Some(Browser {
+                    name: BrowserName::Sliced("Chrome"),
+                    version: Some((156, 0, 0)),
+                    ..
+                }),
+                ..
             }
-        );
+        ));
         assert_eq!(serde_json::to_string(&ua).unwrap(), raw_json);
     }
 }
