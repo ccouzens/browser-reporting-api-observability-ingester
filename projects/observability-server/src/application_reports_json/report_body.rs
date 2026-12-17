@@ -1,7 +1,8 @@
 use super::{
-    BlockedUrl, ConnectionAllowlistConnection, CrashReason, CspDirective, Disposition,
-    DocumentVisibilityState, HttpMethod, NetworkErrorPhase, NetworkErrorProtocol, NetworkErrorType,
-    PermissionsPolicyFeature, RequestDestination, StrippedUrl,
+    BlockedUrl, CoepDisposition, CoepViolationType, ConnectionAllowlistConnection, CrashReason,
+    CspDirective, Disposition, DocumentVisibilityState, HttpMethod, NetworkErrorPhase,
+    NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature, RequestDestination,
+    StrippedUrl,
 };
 use serde::{Deserialize, Deserializer, Serialize, de::IntoDeserializer};
 use std::{collections::BTreeMap, net::IpAddr};
@@ -26,6 +27,51 @@ where
     rename_all_fields = "camelCase"
 )]
 pub enum ReportBody {
+    /**
+    Cross-Origin-Embedder-Policy (COEP) Violation Reports
+
+    COEP violation reports indicate that a document or worker with a
+    `Cross-Origin-Embedder-Policy` or `Cross-Origin-Embedder-Policy-Report-Only`
+    header attempted to load a cross-origin resource, navigate a frame, or
+    initialize a worker that violated the embedder policy.
+
+    Specifications & Documentation:
+    - <https://html.spec.whatwg.org/multipage/browsers.html#coep-reporting>
+    - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport>
+    - <https://web.dev/articles/reporting-api>
+    */
+    Coep {
+        /**
+        The URL of the resource, navigation, or worker that was blocked (or
+        would have been blocked), stripped for use in reports.
+
+        - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#blockedurl>
+        */
+        #[serde(rename = "blockedURL")]
+        blocked_url: Option<StrippedUrl>,
+        /**
+        The Fetch request destination of the blocked resource (for example,
+        `"image"` or `"script"`), when applicable.
+
+        - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#destination>
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        destination: Option<RequestDestination>,
+        /**
+        Whether the violated COEP policy was enforced (`"enforce"`) or
+        report-only (`"reporting"`).
+
+        - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#disposition>
+        */
+        disposition: CoepDisposition,
+        /**
+        The kind of COEP violation (`"corp"`, `"navigation"`, or
+        `"worker initialization"`).
+
+        - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#type>
+        */
+        r#type: CoepViolationType,
+    },
     /**
     Connection Allowlist Violation Reports
 
@@ -1037,6 +1083,35 @@ mod tests {
                 )),
                 destination: Some(RequestDestination::Script),
                 report_only: true,
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_coep_report() {
+        let json = json!({
+            "type": "coep",
+            "body": {
+                "blockedURL": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+                "destination": "image",
+                "disposition": "enforce",
+                "type": "corp"
+            }
+        });
+
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::Coep {
+                blocked_url: Some(StrippedUrl::Url(
+                    Url::parse(
+                        "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp"
+                    )
+                    .unwrap()
+                )),
+                destination: Some(RequestDestination::Other("image".to_string())),
+                disposition: CoepDisposition::Enforce,
+                r#type: CoepViolationType::Corp,
             }
         );
     }
