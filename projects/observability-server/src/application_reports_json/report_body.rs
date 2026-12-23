@@ -319,7 +319,7 @@ pub enum ReportBody {
         - <https://w3c.github.io/webappsec-csp/#violation-source-file>
         - <https://developer.mozilla.org/en-US/docs/Web/API/CSPViolationReport#sourcefile>
         */
-        source_file: Option<StrippedUrl>,
+        source_file: Option<Box<StrippedUrl>>,
         /**
         Each violation has a sample, which is a string.
 
