@@ -189,6 +189,18 @@
 			"type": "coep",
 			"url": "https://arms-easily-tested-cafe.trycloudflare.com/",
 			"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 38667,
+			"body": {
+				"disposition": "reporting",
+				"effectivePolicy": "same-origin-plus-coep",
+				"nextResponseURL": "https://www.bbc.co.uk/",
+				"type": "navigation-from-response"
+			},
+			"type": "coop",
+			"url": "https://middle-third-groundwater-supplier.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		}
 	],
 	"headersDistinct": {

@@ -17,8 +17,16 @@ addEventListener("unload", (event) => {
 
 addEventListener("click", (event) => {
 	const target = event.target;
-	if (target instanceof HTMLButtonElement && target.id === "unresponsive") {
-		while (true) {}
+	if (target instanceof HTMLButtonElement) {
+		switch (target.id) {
+			case "unresponsive":
+				while (true) {}
+			case "windowopen": {
+				const w = window.open("https://www.bbc.co.uk/");
+				console.log(w?.document.childNodes);
+				break;
+			}
+		}
 	}
 });
 

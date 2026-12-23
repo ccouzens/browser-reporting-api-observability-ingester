@@ -17,6 +17,8 @@ export default defineConfig({
 			"Content-Security-Policy":
 				"img-src 'self' https://www.gstatic.com https://ichef.bbci.co.uk/; report-to default",
 			"Cross-Origin-Embedder-Policy": 'require-corp; report-to="default"',
+			"Cross-Origin-Opener-Policy-Report-Only":
+				'same-origin; report-to="default"',
 			"Integrity-Policy-Report-Only":
 				"blocked-destinations=(script style), endpoints=(default)",
 			NEL: JSON.stringify({
