@@ -62,3 +62,10 @@ pub struct Report {
     #[serde(flatten)]
     body: ReportBody,
 }
+
+#[cfg(test)]
+impl Report {
+    pub(super) fn body(&self) -> &ReportBody {
+        &self.body
+    }
+}

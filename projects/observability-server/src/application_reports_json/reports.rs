@@ -42,12 +42,26 @@ mod tests {
             &Path::new(env!("CARGO_MANIFEST_DIR")).join("../example-reports/"),
             &mut files,
         );
+        assert!(!files.is_empty(), "expected at least one example report");
         for path in files {
             let parsed_body = &serde_json::from_reader::<_, ExampleReport>(BufReader::new(
                 File::open(&path).unwrap(),
             ))
             .unwrap()
             .body;
+            assert!(
+                !parsed_body.0.is_empty(),
+                "expected at least one report in {}",
+                path.display()
+            );
+            for (i, report) in parsed_body.0.iter().enumerate() {
+                if let super::super::ReportBody::UnknownViolation { r#type, body } = report.body() {
+                    panic!(
+                        "report #{i} in {} parsed as UnknownViolation (type={type:?}, body={body})",
+                        path.display()
+                    );
+                }
+            }
             println!("{:#?}", parsed_body);
 
             println!("{}", serde_json::to_string_pretty(parsed_body).unwrap());
