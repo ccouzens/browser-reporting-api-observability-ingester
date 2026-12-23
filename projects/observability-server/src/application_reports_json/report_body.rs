@@ -899,12 +899,12 @@ mod tests {
                 effective_directive: CspDirective::ImgSrc,
                 original_policy: "img-src 'self' https://www.gstatic.com; report-to default"
                     .to_string(),
-                source_file: Some(StrippedUrl::Url(
+                source_file: Some(Box::new(StrippedUrl::Url(
                     Url::parse(
                         "https://happen-land-comp-basically.trycloudflare.com/assets/index-BIAicTOC.js"
                     )
                     .unwrap()
-                )),
+                ))),
                 sample: Some("console.log('violation')".to_string()),
                 disposition: Disposition::Enforce,
                 status_code: 200,

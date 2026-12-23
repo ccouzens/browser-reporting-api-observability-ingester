@@ -13,32 +13,44 @@ pub struct Reports(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{fs::File, io::BufReader, path::Path};
-    use walkdir::WalkDir;
+    use std::{
+        fs::{self, File},
+        io::BufReader,
+        path::{Path, PathBuf},
+    };
 
     #[derive(Debug, Deserialize, Serialize)]
     pub struct ExampleReport {
         body: Reports,
     }
 
+    fn collect_json_files(dir: &Path, out: &mut Vec<PathBuf>) {
+        for entry in fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                collect_json_files(&path, out);
+            } else if path.extension().and_then(|e| e.to_str()) == Some("json") {
+                out.push(path);
+            }
+        }
+    }
+
     #[test]
     fn it_parses_captured_examples() {
-        for entry in WalkDir::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../example-reports/"))
-            .into_iter()
-            .filter_map(|e| e.ok())
-            .filter(|e| e.file_type().is_file())
-        {
-            let file_name = entry.file_name().to_string_lossy();
-            if file_name.ends_with(".json") {
-                let parsed_body = &serde_json::from_reader::<_, ExampleReport>(BufReader::new(
-                    File::open(entry.path()).unwrap(),
-                ))
-                .unwrap()
-                .body;
-                println!("{:#?}", parsed_body);
+        let mut files = Vec::new();
+        collect_json_files(
+            &Path::new(env!("CARGO_MANIFEST_DIR")).join("../example-reports/"),
+            &mut files,
+        );
+        for path in files {
+            let parsed_body = &serde_json::from_reader::<_, ExampleReport>(BufReader::new(
+                File::open(&path).unwrap(),
+            ))
+            .unwrap()
+            .body;
+            println!("{:#?}", parsed_body);
 
-                println!("{}", serde_json::to_string_pretty(parsed_body).unwrap());
-            }
+            println!("{}", serde_json::to_string_pretty(parsed_body).unwrap());
         }
     }
 }
