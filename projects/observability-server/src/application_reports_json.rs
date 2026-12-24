@@ -1,7 +1,8 @@
 mod blocked_url;
-mod coep_disposition;
 mod coep_violation_type;
 mod connection_allowlist_connection;
+mod coop_policy;
+mod coop_violation_type;
 mod crash_reason;
 mod csp_directive;
 mod disposition;
@@ -19,9 +20,10 @@ mod stripped_url;
 mod user_agent;
 
 pub use blocked_url::BlockedUrl;
-pub use coep_disposition::CoepDisposition;
 pub use coep_violation_type::CoepViolationType;
 pub use connection_allowlist_connection::ConnectionAllowlistConnection;
+pub use coop_policy::CoopPolicy;
+pub use coop_violation_type::CoopViolationType;
 pub use crash_reason::CrashReason;
 pub use csp_directive::CspDirective;
 pub use disposition::Disposition;

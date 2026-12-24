@@ -1,6 +1,6 @@
 use super::{
-    BlockedUrl, CoepDisposition, CoepViolationType, ConnectionAllowlistConnection, CrashReason,
-    CspDirective, Disposition, DocumentVisibilityState, HttpMethod, NetworkErrorPhase,
+    BlockedUrl, CoepViolationType, ConnectionAllowlistConnection, CoopPolicy, CoopViolationType,
+    CrashReason, CspDirective, Disposition, DocumentVisibilityState, HttpMethod, NetworkErrorPhase,
     NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature, RequestDestination,
     StrippedUrl,
 };
@@ -38,7 +38,6 @@ pub enum ReportBody {
     Specifications & Documentation:
     - <https://html.spec.whatwg.org/multipage/browsers.html#coep-reporting>
     - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport>
-    - <https://web.dev/articles/reporting-api>
     */
     Coep {
         /**
@@ -63,7 +62,8 @@ pub enum ReportBody {
 
         - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#disposition>
         */
-        disposition: CoepDisposition,
+        #[serde(with = "super::disposition::enforce_or_reporting")]
+        disposition: Disposition,
         /**
         The kind of COEP violation (`"corp"`, `"navigation"`, or
         `"worker initialization"`).
@@ -71,6 +71,90 @@ pub enum ReportBody {
         - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#type>
         */
         r#type: CoepViolationType,
+    },
+    /**
+    Cross-Origin-Opener-Policy (COOP) Violation Reports
+
+    COOP violation reports indicate that a navigation caused a browsing context
+    group switch or that a cross-origin window attempted to access properties
+    across a COOP isolation boundary.
+
+    Specifications & Documentation:
+    - <https://html.spec.whatwg.org/multipage/browsers.html#coop-reporting>
+    - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy>
+    */
+    Coop {
+        /**
+        Whether the violated COOP policy was enforced (`"enforce"`) or
+        report-only (`"reporting"`).
+        */
+        #[serde(with = "super::disposition::enforce_or_reporting")]
+        disposition: Disposition,
+        /**
+        The effective COOP policy value that triggered the report (for example,
+        `"same-origin-plus-coep"`).
+        */
+        effective_policy: CoopPolicy,
+        /**
+        The sanitized URL of the next document in a `navigation-from-response`
+        report.
+        */
+        #[serde(
+            default,
+            rename = "nextResponseURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        next_response_url: Option<StrippedUrl>,
+        /**
+        The sanitized URL of the previous document in a `navigation-to-response`
+        report.
+        */
+        #[serde(
+            default,
+            rename = "previousResponseURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        previous_response_url: Option<StrippedUrl>,
+        /**
+        The referrer URL associated with the navigation, when present.
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        referrer: Option<StrippedUrl>,
+        /**
+        The kind of COOP violation (for example, `"navigation-from-response"`).
+        */
+        r#type: CoopViolationType,
+        /**
+        The JavaScript property accessed across the COOP boundary, in access
+        violation reports.
+        */
+        #[serde(default)]
+        property: Option<String>,
+        /**
+        The URL of the script that attempted the cross-origin access, when
+        present.
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        source_file: Option<StrippedUrl>,
+        /**
+        The line number in `sourceFile` where the access occurred.
+        */
+        #[serde(default)]
+        line_number: Option<u32>,
+        /**
+        The column number in `sourceFile` where the access occurred.
+        */
+        #[serde(default)]
+        column_number: Option<u32>,
+        /**
+        The sanitized URL of the opener window, in access violation reports.
+        */
+        #[serde(
+            default,
+            rename = "openerURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        opener_url: Option<StrippedUrl>,
     },
     /**
     Connection Allowlist Violation Reports
@@ -84,7 +168,6 @@ pub enum ReportBody {
     - <https://wicg.github.io/connection-allowlists/#dictdef-connectionallowlistviolationreport>
     - <https://developer.mozilla.org/en-US/docs/Web/API/ReportingObserver>
     - <https://developer.chrome.com/blog/connection-allowlists>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink):
@@ -152,7 +235,6 @@ pub enum ReportBody {
     - <https://wicg.github.io/crash-reporting/#crash-report>
     - <https://wicg.github.io/crash-reporting/#dictdef-crashreportbody>
     - <https://developer.mozilla.org/en-US/docs/Web/API/CrashReport>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink / content):
@@ -243,7 +325,6 @@ pub enum ReportBody {
     - <https://w3c.github.io/webappsec-csp/#framework-violation>
     - <https://developer.mozilla.org/en-US/docs/Web/API/CSPViolationReport>
     - <https://web.dev/articles/csp>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink):
@@ -377,7 +458,6 @@ pub enum ReportBody {
     - <https://wicg.github.io/deprecation-reporting/#deprecationreportbody>
     - <https://developer.mozilla.org/en-US/docs/Web/API/DeprecationReport>
     - <https://web.dev/articles/reportingobserver>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink):
@@ -462,7 +542,6 @@ pub enum ReportBody {
     - <https://w3c.github.io/webappsec-subresource-integrity/#report-violations>
     - <https://w3c.github.io/webappsec-subresource-integrity/#dictdef-integrityviolationreportbody>
     - <https://developer.mozilla.org/en-US/docs/Web/API/IntegrityViolationReport>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink):
@@ -529,7 +608,6 @@ pub enum ReportBody {
     - <https://wicg.github.io/intervention-reporting/#interventionreportbody>
     - <https://developer.mozilla.org/en-US/docs/Web/API/InterventionReport>
     - <https://web.dev/articles/reportingobserver>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink):
@@ -703,7 +781,6 @@ pub enum ReportBody {
     - <https://w3c.github.io/webappsec-permissions-policy/#reporting>
     - <https://w3c.github.io/webappsec-permissions-policy/#permissionspolicyviolationreportbody>
     - <https://developer.mozilla.org/en-US/docs/Web/API/PermissionsPolicyViolationReport>
-    - <https://web.dev/articles/reporting-api>
 
     Browser Implementations:
     - Chromium (Blink):
@@ -1110,8 +1187,41 @@ mod tests {
                     .unwrap()
                 )),
                 destination: Some(RequestDestination::Other("image".to_string())),
-                disposition: CoepDisposition::Enforce,
+                disposition: Disposition::Enforce,
                 r#type: CoepViolationType::Corp,
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_coop_report() {
+        let json = json!({
+            "type": "coop",
+            "body": {
+                "disposition": "reporting",
+                "effectivePolicy": "same-origin-plus-coep",
+                "nextResponseURL": "https://www.bbc.co.uk/",
+                "type": "navigation-from-response"
+            }
+        });
+
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::Coop {
+                disposition: Disposition::Report,
+                effective_policy: CoopPolicy::SameOriginPlusCoep,
+                next_response_url: Some(StrippedUrl::Url(
+                    Url::parse("https://www.bbc.co.uk/").unwrap()
+                )),
+                previous_response_url: None,
+                referrer: None,
+                r#type: CoopViolationType::NavigationFromResponse,
+                property: None,
+                source_file: None,
+                line_number: None,
+                column_number: None,
+                opener_url: None,
             }
         );
     }
