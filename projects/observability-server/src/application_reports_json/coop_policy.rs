@@ -6,6 +6,7 @@ report.
 
 - <https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policy-value>
 - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy>
+- <https://github.com/whatwg/html/pull/13506> (lowercase `"same-origin-plus-coep"`)
 */
 #[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]

@@ -82,6 +82,8 @@ pub enum ReportBody {
     Specifications & Documentation:
     - <https://html.spec.whatwg.org/multipage/browsers.html#coop-reporting>
     - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy>
+    - <https://github.com/whatwg/html/pull/13506>
+    - <https://github.com/whatwg/html/pull/13507>
     */
     Coop {
         /**
@@ -155,6 +157,35 @@ pub enum ReportBody {
             deserialize_with = "empty_string_as_none"
         )]
         opener_url: Option<StrippedUrl>,
+        /**
+        The sanitized URL of the opened window (openee), in access violation
+        reports.
+        */
+        #[serde(
+            default,
+            rename = "openeeURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        openee_url: Option<StrippedUrl>,
+        /**
+        The sanitized initial URL of the popup window, in access violation
+        reports.
+        */
+        #[serde(
+            default,
+            rename = "initialPopupURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        initial_popup_url: Option<StrippedUrl>,
+        /**
+        The sanitized URL of the other document, in access violation reports.
+        */
+        #[serde(
+            default,
+            rename = "otherDocumentURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        other_document_url: Option<StrippedUrl>,
     },
     /**
     Connection Allowlist Violation Reports
@@ -1222,6 +1253,54 @@ mod tests {
                 line_number: None,
                 column_number: None,
                 opener_url: None,
+                openee_url: None,
+                initial_popup_url: None,
+                other_document_url: None,
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_coop_access_report() {
+        let json = json!({
+            "type": "coop",
+            "body": {
+                "disposition": "reporting",
+                "effectivePolicy": "same-origin-plus-coep",
+                "type": "access-from-coop-page-to-openee",
+                "property": "closed",
+                "sourceFile": "https://example.com/app.js",
+                "lineNumber": 12,
+                "columnNumber": 4,
+                "openeeURL": "https://example.com/popup",
+                "initialPopupURL": "https://example.com/start"
+            }
+        });
+
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::Coop {
+                disposition: Disposition::Report,
+                effective_policy: CoopPolicy::SameOriginPlusCoep,
+                next_response_url: None,
+                previous_response_url: None,
+                referrer: None,
+                r#type: CoopViolationType::AccessFromCoopPageToOpenee,
+                property: Some("closed".to_string()),
+                source_file: Some(StrippedUrl::Url(
+                    Url::parse("https://example.com/app.js").unwrap()
+                )),
+                line_number: Some(12),
+                column_number: Some(4),
+                opener_url: None,
+                openee_url: Some(StrippedUrl::Url(
+                    Url::parse("https://example.com/popup").unwrap()
+                )),
+                initial_popup_url: Some(StrippedUrl::Url(
+                    Url::parse("https://example.com/start").unwrap()
+                )),
+                other_document_url: None,
             }
         );
     }
