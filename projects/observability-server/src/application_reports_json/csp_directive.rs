@@ -173,7 +173,6 @@ pub enum CspDirective {
     WebRTC.
 
     - <https://w3c.github.io/webappsec-csp/#directive-webrtc>
-    - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/webrtc>
     */
     Webrtc,
     /**

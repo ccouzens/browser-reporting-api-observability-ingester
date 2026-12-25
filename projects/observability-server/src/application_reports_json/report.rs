@@ -12,7 +12,7 @@ deliver to a specified endpoint.
 - <https://www.w3.org/TR/reporting-1/#concept-reports>
 - <https://w3c.github.io/reporting/#serialize-reports>
 - <https://www.w3.org/TR/reporting-1/#serialize-reports>
-- <https://developer.mozilla.org/en-US/docs/Web/API/Report>
+- <https://developer.mozilla.org/en-US/docs/Web/API/ReportingObserver>
 - <https://web.dev/articles/reportingobserver>
 */
 #[derive(Debug, Deserialize, Serialize)]
@@ -31,7 +31,7 @@ pub struct Report {
 
     - <https://w3c.github.io/reporting/#report-url>
     - <https://www.w3.org/TR/reporting-1/#report-url>
-    - <https://developer.mozilla.org/en-US/docs/Web/API/Report/url>
+    - <https://developer.mozilla.org/en-US/docs/Web/API/ReportingObserver>
     */
     // WebKit sets top-level "url" to "" for deprecation reports:
     // https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/Modules/reporting/DeprecationReportBody.cpp#L76
@@ -59,7 +59,7 @@ pub struct Report {
 
     - <https://w3c.github.io/reporting/#report-body>
     - <https://www.w3.org/TR/reporting-1/#report-body>
-    - <https://developer.mozilla.org/en-US/docs/Web/API/Report/body>
+    - <https://developer.mozilla.org/en-US/docs/Web/API/ReportingObserver>
     */
     #[serde(flatten)]
     body: ReportBody,

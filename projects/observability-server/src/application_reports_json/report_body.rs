@@ -24,7 +24,7 @@ pub enum ReportBody {
     initialize a worker that violated the embedder policy.
 
     Specifications & Documentation:
-    - <https://html.spec.whatwg.org/multipage/browsers.html#coep-reporting>
+    - <https://html.spec.whatwg.org/multipage/browsers.html#coep>
     - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport>
     */
     Coep {

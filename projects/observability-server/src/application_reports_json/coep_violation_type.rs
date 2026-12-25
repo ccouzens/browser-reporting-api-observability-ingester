@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 /**
 The kind of Cross-Origin-Embedder-Policy violation that occurred.
 
-- <https://html.spec.whatwg.org/multipage/browsers.html#coep-violation-type>
+- <https://html.spec.whatwg.org/multipage/browsers.html#coep>
 - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#type>
 */
 #[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]

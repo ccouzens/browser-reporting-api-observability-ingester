@@ -39,7 +39,7 @@ Permissions Policy:
 
 Cross-Origin-Embedder-Policy (uses `enforce_or_reporting`):
 - `"enforce"` or `"reporting"`.
-- <https://html.spec.whatwg.org/multipage/browsers.html#coep-disposition>
+- <https://html.spec.whatwg.org/multipage/browsers.html#coep>
 - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport#disposition>
 
 Cross-Origin-Opener-Policy (uses `enforce_or_reporting`):
