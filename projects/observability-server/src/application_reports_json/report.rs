@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::{ReportBody, StrippedUrl, UserAgent};
+use super::{ReportBody, StrippedUrl, UserAgent, serde_helpers::empty_string_as_none};
 
 /**
 2.1.3. Reports
@@ -33,7 +33,10 @@ pub struct Report {
     - <https://www.w3.org/TR/reporting-1/#report-url>
     - <https://developer.mozilla.org/en-US/docs/Web/API/Report/url>
     */
-    url: StrippedUrl,
+    // WebKit sets top-level "url" to "" for deprecation reports:
+    // https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/Modules/reporting/DeprecationReportBody.cpp#L76
+    #[serde(default, deserialize_with = "empty_string_as_none")]
+    url: Option<StrippedUrl>,
     /**
     Each report has a user agent, which is the value of the User-Agent header of
     the request from which the report was generated.
@@ -66,5 +69,26 @@ pub struct Report {
 impl Report {
     pub(super) fn body(&self) -> &ReportBody {
         &self.body
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn test_deserialize_empty_url_as_none() {
+        let json = json!({
+            "url": "",
+            "type": "deprecation",
+            "body": {
+                "id": "UnloadHandler",
+                "message": "Unload event listeners are deprecated."
+            }
+        });
+
+        let report: Report = serde_json::from_value(json).unwrap();
+        assert_eq!(report.url, None);
     }
 }

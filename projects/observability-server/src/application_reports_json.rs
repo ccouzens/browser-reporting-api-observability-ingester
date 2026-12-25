@@ -16,6 +16,7 @@ mod report;
 mod report_body;
 mod reports;
 mod request_destination;
+mod serde_helpers;
 mod stripped_url;
 mod user_agent;
 

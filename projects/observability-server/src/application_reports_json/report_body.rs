@@ -2,22 +2,10 @@ use super::{
     BlockedUrl, CoepViolationType, ConnectionAllowlistConnection, CoopPolicy, CoopViolationType,
     CrashReason, CspDirective, Disposition, DocumentVisibilityState, HttpMethod, NetworkErrorPhase,
     NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature, RequestDestination,
-    StrippedUrl,
+    StrippedUrl, serde_helpers::empty_string_as_none,
 };
-use serde::{Deserialize, Deserializer, Serialize, de::IntoDeserializer};
+use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, net::IpAddr};
-
-fn empty_string_as_none<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
-where
-    D: Deserializer<'de>,
-    T: Deserialize<'de>,
-{
-    let opt = Option::<String>::deserialize(deserializer)?;
-    match opt.as_deref() {
-        None | Some("") => Ok(None),
-        Some(s) => T::deserialize(s.into_deserializer()).map(Some),
-    }
-}
 
 #[derive(Debug, PartialEq, Deserialize, Serialize)]
 #[serde(
@@ -404,7 +392,13 @@ pub enum ReportBody {
         - <https://w3c.github.io/webappsec-csp/#obtain-violation-blocked-uri>
         - <https://developer.mozilla.org/en-US/docs/Web/API/CSPViolationReport#blockedurl>
         */
-        #[serde(rename = "blockedURL")]
+        // WebKit unconditionally serializes blockedURL as a string, which can be "":
+        // https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/page/csp/CSPViolationReportBody.cpp#L110
+        #[serde(
+            default,
+            rename = "blockedURL",
+            deserialize_with = "empty_string_as_none"
+        )]
         blocked_url: Option<BlockedUrl>,
         /**
         Each violation has an effective directive which is a non-empty string
@@ -431,6 +425,9 @@ pub enum ReportBody {
         - <https://w3c.github.io/webappsec-csp/#violation-source-file>
         - <https://developer.mozilla.org/en-US/docs/Web/API/CSPViolationReport#sourcefile>
         */
+        // WebKit guards sourceFile with !isNull() rather than !isEmpty(), so it can be "":
+        // https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/page/csp/CSPViolationReportBody.cpp#L114-L115
+        #[serde(default, deserialize_with = "empty_string_as_none")]
         source_file: Option<Box<StrippedUrl>>,
         /**
         Each violation has a sample, which is a string.
@@ -544,6 +541,9 @@ pub enum ReportBody {
         - <https://wicg.github.io/deprecation-reporting/#dom-deprecationreportbody-sourcefile>
         - <https://developer.mozilla.org/en-US/docs/Web/API/DeprecationReport#sourcefile>
         */
+        // WebKit guards sourceFile with !isNull() rather than !isEmpty(), so it can be "":
+        // https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/Modules/reporting/DeprecationReportBody.cpp#L68-L69
+        #[serde(default, deserialize_with = "empty_string_as_none")]
         source_file: Option<StrippedUrl>,
         /**
         If known, the line number in sourceFile where the indicated API was
@@ -1303,5 +1303,51 @@ mod tests {
                 other_document_url: None,
             }
         );
+    }
+
+    #[test]
+    fn test_deserialize_empty_strings_as_none() {
+        let csp = json!({
+            "type": "csp-violation",
+            "body": {
+                "documentURL": "https://example.com/",
+                "referrer": "",
+                "blockedURL": "",
+                "effectiveDirective": "script-src",
+                "originalPolicy": "script-src 'self'",
+                "sourceFile": "",
+                "sample": "",
+                "disposition": "enforce",
+                "statusCode": 200
+            }
+        });
+        let csp_body: ReportBody = serde_json::from_value(csp).unwrap();
+        assert!(matches!(
+            csp_body,
+            ReportBody::CspViolation {
+                referrer: None,
+                blocked_url: None,
+                source_file: None,
+                sample: None,
+                ..
+            }
+        ));
+
+        let deprecation = json!({
+            "type": "deprecation",
+            "body": {
+                "id": "UnloadHandler",
+                "message": "Unload event listeners are deprecated.",
+                "sourceFile": ""
+            }
+        });
+        let deprecation_body: ReportBody = serde_json::from_value(deprecation).unwrap();
+        assert!(matches!(
+            deprecation_body,
+            ReportBody::Deprecation {
+                source_file: None,
+                ..
+            }
+        ));
     }
 }
