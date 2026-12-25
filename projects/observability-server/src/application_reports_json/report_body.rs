@@ -27,6 +27,13 @@ pub enum ReportBody {
     Specifications & Documentation:
     - <https://html.spec.whatwg.org/multipage/browsers.html#coep>
     - <https://developer.mozilla.org/en-US/docs/Web/API/CoepViolationReport>
+
+    Browser Implementations:
+    - Chromium (content):
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/content/browser/network/cross_origin_embedder_policy_reporter.cc>
+    - Gecko (Firefox): Not implemented
+    - WebKit (Safari):
+      - <https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/loader/CrossOriginEmbedderPolicy.cpp>
     */
     Coep {
         /**
@@ -196,7 +203,9 @@ pub enum ReportBody {
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/connection_allowlist_violation_report_body.cc>
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc>
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/services/network/network_service_network_delegate.cc>
-    - Gecko (Firefox): Not implemented
+    - Gecko (Firefox):
+      - <https://github.com/mozilla-firefox/firefox/blob/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/reporting/ConnectionAllowlistViolationReportBody.h>
+      - <https://github.com/mozilla-firefox/firefox/blob/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/reporting/ConnectionAllowlistViolationReportBody.cpp>
       - <https://github.com/mozilla/standards-positions/issues/1322>
     - WebKit (Safari): Not implemented
       - <https://github.com/WebKit/standards-positions/issues/583>
@@ -262,7 +271,9 @@ pub enum ReportBody {
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/crash_report_context.idl>
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/crash_report_context.h>
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/crash_report_context.cc>
-    - Gecko (Firefox): Not implemented
+    - Gecko (Firefox):
+      - <https://github.com/mozilla-firefox/firefox/blob/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/reporting/CrashReport.h>
+      - <https://github.com/mozilla-firefox/firefox/blob/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/reporting/CrashReport.cpp>
       - <https://github.com/mozilla/standards-positions/issues/288>
       - <https://github.com/mozilla/standards-positions/issues/1271>
     - WebKit (Safari): Not implemented
@@ -822,7 +833,9 @@ pub enum ReportBody {
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/permissions_policy_violation_report_body.cc>
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/location_report_body.h>
       - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/third_party/blink/renderer/core/frame/location_report_body.cc>
-    - Gecko (Firefox): Not implemented
+    - Gecko (Firefox):
+      - <https://github.com/mozilla-firefox/firefox/blob/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/reporting/PermissionsPolicyViolationReportBody.h>
+      - <https://github.com/mozilla-firefox/firefox/blob/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/reporting/PermissionsPolicyViolationReportBody.cpp>
     - WebKit (Safari): Not implemented
     */
     PermissionsPolicyViolation {
