@@ -16,9 +16,15 @@ export default defineConfig({
 				"(response-origin); report-to=default",
 			"Content-Security-Policy":
 				"img-src 'self' https://www.gstatic.com https://ichef.bbci.co.uk/; report-to default",
+			"Content-Security-Policy-Report-Only":
+				"script-src 'self'; connect-src 'self'; report-to default",
 			"Cross-Origin-Embedder-Policy": 'require-corp; report-to="default"',
+			"Cross-Origin-Embedder-Policy-Report-Only":
+				'require-corp; report-to="default"',
 			"Cross-Origin-Opener-Policy-Report-Only":
 				'same-origin; report-to="default"',
+			"Document-Isolation-Policy-Report-Only":
+				'isolate-and-require-corp; report-to="default"',
 			"Integrity-Policy-Report-Only":
 				"blocked-destinations=(script style), endpoints=(default)",
 			NEL: JSON.stringify({
@@ -27,7 +33,7 @@ export default defineConfig({
 				success_fraction: 1,
 				failure_fraction: 1,
 			}),
-			"Permissions-Policy": "unload=<allowlist>; report-to=default",
+			"Permissions-Policy": "unload=(), geolocation=(); report-to=default",
 			"Reporting-Endpoints": 'default="/reports"',
 			"Report-To": JSON.stringify({
 				group: "nel",

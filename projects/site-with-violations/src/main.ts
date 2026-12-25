@@ -1,3 +1,5 @@
+import "./style.css";
+
 const dataImage = new Image(1, 1);
 dataImage.src =
 	"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAD0lEQVR42gEEAPv/AAAAvADAAL0PT/jcAAAAAElFTkSuQmCC";
@@ -10,10 +12,12 @@ blobImage.alt = "broken pixel";
 
 document.body.appendChild(blobImage);
 
-// Generate a permissions policy report
+// Generate a permissions policy / deprecation report
 addEventListener("unload", (event) => {
 	console.log("unload", event);
 });
+
+let popup: Window | null = null;
 
 addEventListener("click", (event) => {
 	const target = event.target;
@@ -21,13 +25,45 @@ addEventListener("click", (event) => {
 		switch (target.id) {
 			case "unresponsive":
 				while (true) {}
+			case "oom": {
+				// Allocate retained buffers until the renderer hits OOM.
+				const chunks: Uint8Array[] = [];
+				while (true) {
+					const buf = new Uint8Array(64 * 1024 * 1024);
+					buf.fill(1);
+					chunks.push(buf);
+					console.log("allocated", chunks.length * 64, "MiB");
+				}
+			}
 			case "windowopen": {
-				const w = window.open("https://www.bbc.co.uk/");
-				console.log(w?.document.childNodes);
+				popup = window.open("https://www.bbc.co.uk/");
+				console.log(popup?.document.childNodes);
+				break;
+			}
+			case "windowaccess": {
+				// Access the popup after it finishes navigating to trigger a COOP access report.
+				try {
+					console.log("popup closed:", popup?.closed);
+					console.log("popup location:", popup?.location.href);
+				} catch (err) {
+					console.log("popup access error:", err);
+				}
 				break;
 			}
 		}
 	}
+});
+
+// Trigger report-only CSP eval and connect-src violations on load.
+try {
+	// biome-ignore lint/security/noGlobalEval: intentionally triggers a CSP-RO eval violation
+	console.log("eval result:", eval("1 + 1"));
+} catch (err) {
+	console.log("eval error:", err);
+}
+
+fetch("https://example.com/").catch((err) => {
+	console.log("connect-src fetch error:", err);
 });
 
 navigator.vibrate(100);
