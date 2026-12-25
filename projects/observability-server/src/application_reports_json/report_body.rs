@@ -2,7 +2,8 @@ use super::{
     BlockedUrl, CoepViolationType, ConnectionAllowlistConnection, CoopPolicy, CoopViolationType,
     CrashReason, CspDirective, Disposition, DocumentVisibilityState, HttpMethod, NetworkErrorPhase,
     NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature, RequestDestination,
-    StrippedUrl, serde_helpers::empty_string_as_none,
+    StrippedUrl,
+    serde_helpers::{anticipated_removal_timestamp, empty_string_as_none},
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, net::IpAddr};
@@ -523,6 +524,7 @@ pub enum ReportBody {
         - <https://wicg.github.io/deprecation-reporting/#dom-deprecationreportbody-anticipatedremoval>
         - <https://developer.mozilla.org/en-US/docs/Web/API/DeprecationReport#anticipatedremoval>
         */
+        #[serde(default, deserialize_with = "anticipated_removal_timestamp")]
         anticipated_removal: Option<jiff::Timestamp>,
         /**
         A human-readable string with details typically matching what would be
@@ -1349,5 +1351,29 @@ mod tests {
                 ..
             }
         ));
+    }
+
+    #[test]
+    fn test_deserialize_deprecation_date_only_anticipated_removal() {
+        let json = json!({
+            "type": "deprecation",
+            "body": {
+                "id": "UnloadHandler",
+                "anticipatedRemoval": "2027-01-01",
+                "message": "Unload event listeners are deprecated."
+            }
+        });
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::Deprecation {
+                id: "UnloadHandler".to_string(),
+                anticipated_removal: Some("2027-01-01T00:00:00Z".parse().unwrap()),
+                message: "Unload event listeners are deprecated.".to_string(),
+                source_file: None,
+                line_number: None,
+                column_number: None,
+            }
+        );
     }
 }
