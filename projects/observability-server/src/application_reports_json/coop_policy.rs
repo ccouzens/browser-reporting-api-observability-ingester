@@ -12,7 +12,6 @@ report.
 #[serde(rename_all = "kebab-case")]
 pub enum CoopPolicy {
     NoopenerAllowPopups,
-    RestrictProperties,
     SameOrigin,
     SameOriginAllowPopups,
     SameOriginPlusCoep,

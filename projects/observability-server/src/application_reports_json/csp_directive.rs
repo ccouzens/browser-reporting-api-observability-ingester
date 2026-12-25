@@ -12,6 +12,12 @@ representing the directive whose enforcement caused the violation.
 - <https://developer.mozilla.org/en-US/docs/Web/API/CSPViolationReport#effectivedirective>
 - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#directives>
 - <https://web.dev/articles/csp>
+
+Fallback and configuration directives (such as `default-src`, `child-src`,
+`report-to`, `report-uri`, `sandbox`, `upgrade-insecure-requests`, and
+deprecated/non-standard `prefetch-src`) are intentionally omitted because they
+are not emitted as `effectiveDirective`; any unexpected value falls back to
+[`CspDirective::Other`].
 */
 #[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
@@ -24,6 +30,15 @@ pub enum CspDirective {
     - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/base-uri>
     */
     BaseUri,
+    /**
+    The deprecated `block-all-mixed-content` directive prevents loading any
+    assets over HTTP when the page uses HTTPS. Chromium still reports violations
+    using this directive name as `effectiveDirective`.
+
+    - <https://w3c.github.io/webappsec-mixed-content/>
+    - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/block-all-mixed-content>
+    */
+    BlockAllMixedContent,
     /**
     The `connect-src` directive restricts the URLs which can be loaded using
     script interfaces.
