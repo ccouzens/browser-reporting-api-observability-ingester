@@ -1,6 +1,30 @@
+import type { Connect } from "vite";
 import { defineConfig } from "vite";
 
+const noCoepMiddleware: Connect.NextHandleFunction = (req, res, next) => {
+	if (req.url === "/no-coep.html") {
+		res.removeHeader("Cross-Origin-Embedder-Policy");
+		res.removeHeader("Cross-Origin-Embedder-Policy-Report-Only");
+		res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+		res.setHeader("Content-Type", "text/html; charset=utf-8");
+		res.end("<!DOCTYPE html><title>no-coep</title><p>no COEP</p>");
+		return;
+	}
+	next();
+};
+
 export default defineConfig({
+	plugins: [
+		{
+			name: "no-coep-page",
+			configureServer(server) {
+				server.middlewares.use(noCoepMiddleware);
+			},
+			configurePreviewServer(server) {
+				server.middlewares.use(noCoepMiddleware);
+			},
+		},
+	],
 	build: {
 		sourcemap: true,
 		modulePreload: false,

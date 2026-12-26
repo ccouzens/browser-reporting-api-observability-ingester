@@ -292,6 +292,41 @@
 			"type": "crash",
 			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
 			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 175223,
+			"body": {
+				"blockedURL": "https://inside-refresh-happened-listed.trycloudflare.com/no-coep.html",
+				"disposition": "enforce",
+				"type": "navigation"
+			},
+			"type": "coep",
+			"url": "https://inside-refresh-happened-listed.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 175709,
+			"body": {
+				"columnNumber": 6,
+				"id": "XMLHttpRequestSynchronousInNonWorkerOutsideBeforeUnload",
+				"lineNumber": 49,
+				"message": "Synchronous `XMLHttpRequest` on the main thread is deprecated because of its detrimental effects to the end user's experience. For more help, check https://xhr.spec.whatwg.org/.",
+				"sourceFile": "https://inside-refresh-happened-listed.trycloudflare.com/assets/index-CXn92K6-.js"
+			},
+			"type": "deprecation",
+			"url": "https://inside-refresh-happened-listed.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 175223,
+			"body": {
+				"blockedURL": "https://inside-refresh-happened-listed.trycloudflare.com/no-coep.html",
+				"disposition": "reporting",
+				"type": "navigation"
+			},
+			"type": "coep",
+			"url": "https://inside-refresh-happened-listed.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		}
 	],
 	"headersDistinct": {

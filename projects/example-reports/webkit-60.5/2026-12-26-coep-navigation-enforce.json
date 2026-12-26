@@ -1,0 +1,45 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": [
+		{
+			"body": {
+				"disposition": "enforce",
+				"type": "navigation",
+				"blockedURL": "https://inside-refresh-happened-listed.trycloudflare.com/no-coep.html"
+			},
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+			"destination": "default",
+			"type": "coep",
+			"age": 0,
+			"attempts": 0,
+			"url": "https://inside-refresh-happened-listed.trycloudflare.com/"
+		}
+	],
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15"
+		],
+		"content-length": ["383"],
+		"accept": ["*/*"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en;q=0.90"],
+		"cache-control": ["max-age=0"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["bad44baf-db89-44c7-b3ac-59e028a6cc5f"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["close"],
+		"content-type": ["application/reports+json"],
+		"origin": ["https://inside-refresh-happened-listed.trycloudflare.com"],
+		"referer": ["https://inside-refresh-happened-listed.trycloudflare.com/"],
+		"sec-fetch-dest": ["report"],
+		"sec-fetch-mode": ["cors"],
+		"sec-fetch-site": ["same-origin"],
+		"x-forwarded-proto": ["https"]
+	}
+}

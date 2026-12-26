@@ -66,4 +66,13 @@ fetch("https://example.com/").catch((err) => {
 	console.log("connect-src fetch error:", err);
 });
 
+// Trigger a deprecation report (not blocked by Permissions-Policy: unload=()).
+try {
+	const xhr = new XMLHttpRequest();
+	xhr.open("GET", "/", false);
+	xhr.send();
+} catch (err) {
+	console.log("sync xhr error:", err);
+}
+
 navigator.vibrate(100);

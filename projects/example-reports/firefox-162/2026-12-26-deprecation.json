@@ -1,0 +1,45 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": [
+		{
+			"age": 4,
+			"type": "deprecation",
+			"url": "https://inside-refresh-happened-listed.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+			"body": {
+				"id": "SyncXMLHttpRequestDeprecated",
+				"message": "Synchronous XMLHttpRequest on the main thread is deprecated because of its detrimental effects to the end user\u2019s experience. For more help https://xhr.spec.whatwg.org/#sync-warning",
+				"sourceFile": "https://inside-refresh-happened-listed.trycloudflare.com/assets/index-CXn92K6-.js",
+				"lineNumber": 49,
+				"columnNumber": 6
+			}
+		}
+	],
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"
+		],
+		"content-length": ["1928"],
+		"accept": ["*/*"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en;q=0.9"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["bad44baf-db89-44c7-b3ac-59e028a6cc5f"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["close"],
+		"content-type": ["application/reports+json"],
+		"origin": ["https://inside-refresh-happened-listed.trycloudflare.com"],
+		"referer": ["https://inside-refresh-happened-listed.trycloudflare.com/"],
+		"sec-fetch-dest": ["empty"],
+		"sec-fetch-mode": ["cors"],
+		"sec-fetch-site": ["same-origin"],
+		"sec-gpc": ["1"],
+		"x-forwarded-proto": ["https"]
+	}
+}
