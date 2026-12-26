@@ -1,0 +1,99 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": [
+		{
+			"age": 16,
+			"body": {
+				"entries": [
+					{
+						"activationStart": 0,
+						"connectEnd": 0,
+						"connectStart": 0,
+						"deliveryType": "cache",
+						"domainLookupEnd": 0,
+						"domainLookupStart": 0,
+						"entryType": "navigation",
+						"name": "https://aspects-gives-trustees-zones.trycloudflare.com/",
+						"requestStart": 4.925,
+						"responseStart": 5.155,
+						"secureConnectionStart": 0,
+						"startTime": 0
+					},
+					{
+						"duration": 0,
+						"entryType": "visibility-state",
+						"name": "hidden",
+						"startTime": 0
+					},
+					{
+						"duration": 0,
+						"entryType": "mark",
+						"name": "site-with-violations-mark",
+						"startTime": 81.5
+					},
+					{
+						"duration": 0,
+						"entryType": "visibility-state",
+						"name": "visible",
+						"startTime": 2308.108
+					},
+					{
+						"duration": 0,
+						"entryType": "visibility-state",
+						"name": "hidden",
+						"startTime": 8154.757
+					},
+					{
+						"duration": 0,
+						"entryType": "visibility-state",
+						"name": "visible",
+						"startTime": 9128.846
+					},
+					{
+						"duration": 0,
+						"entryType": "visibility-state",
+						"name": "hidden",
+						"startTime": 13890.659
+					},
+					{
+						"duration": 0,
+						"entryType": "visibility-state",
+						"name": "visible",
+						"startTime": 15985.108
+					},
+					{
+						"duration": 0,
+						"entryType": "session-end",
+						"name": "session-end-event",
+						"startTime": 92494.469
+					}
+				]
+			},
+			"type": "performance-observer",
+			"url": "https://aspects-gives-trustees-zones.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		}
+	],
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		],
+		"content-length": ["1629"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en-US;q=0.9,en;q=0.8"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["14ac1362-c9fd-4ba2-bc5f-285e4466519d"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["close"],
+		"content-type": ["application/reports+json"],
+		"origin": ["https://aspects-gives-trustees-zones.trycloudflare.com"],
+		"priority": ["u=4, i"],
+		"x-forwarded-proto": ["https"]
+	}
+}

@@ -327,6 +327,19 @@
 			"type": "coep",
 			"url": "https://inside-refresh-happened-listed.trycloudflare.com/",
 			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 17584,
+			"body": {
+				"destination": "script",
+				"documentURL": "https://aspects-gives-trustees-zones.trycloudflare.com/",
+				"hash": "sha256-V+IwSPiGaky+rfQm4qRZUEwnC8GfBIylb7aNJio7Up4=",
+				"subresourceURL": "https://aspects-gives-trustees-zones.trycloudflare.com/assets/index-B6y0sPGk.js",
+				"type": "subresource"
+			},
+			"type": "csp-hash",
+			"url": "https://aspects-gives-trustees-zones.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		}
 	],
 	"headersDistinct": {

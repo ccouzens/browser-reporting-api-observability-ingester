@@ -1,8 +1,8 @@
 use super::{
     BlockedUrl, CoepViolationType, ConnectionAllowlistConnection, CoopPolicy, CoopViolationType,
-    CrashReason, CspDirective, Disposition, DocumentVisibilityState, HttpMethod, NetworkErrorPhase,
-    NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature, RequestDestination,
-    StrippedUrl,
+    CrashReason, CspDirective, CspHashReportType, Disposition, DocumentVisibilityState, HttpMethod,
+    NetworkErrorPhase, NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature,
+    RequestDestination, StrippedUrl,
     serde_helpers::{anticipated_removal_timestamp, empty_string_as_none},
 };
 use serde::{Deserialize, Serialize};
@@ -343,6 +343,58 @@ pub enum ReportBody {
         */
         #[serde(rename = "crash_report_api")]
         crash_report_api: Option<BTreeMap<String, String>>,
+    },
+    /**
+    Content Security Policy Hash Reports
+
+    CSP hash reports provide the computed integrity hash of loaded subresources
+    when a policy includes `'report-sha256'` (or another `'report-*'` hash
+    keyword).
+
+    Specifications & Documentation:
+    - <https://w3c.github.io/webappsec-csp/#reporting>
+
+    Browser Implementations:
+    - Chromium (Blink):
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/third_party/blink/renderer/core/frame/csp/csp_hash_report_body.cc>
+    - Gecko (Firefox): Not implemented
+    - WebKit (Safari):
+      - <https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/loader/SubresourceIntegrity.cpp#L290>
+    */
+    CspHash {
+        /**
+        The URL of the document that loaded the subresource, when included.
+        */
+        #[serde(
+            default,
+            rename = "documentURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        document_url: Option<StrippedUrl>,
+        /**
+        The URL of the loaded subresource, stripped for use in reports.
+        */
+        #[serde(
+            default,
+            rename = "subresourceURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        subresource_url: Option<StrippedUrl>,
+        /**
+        The computed integrity hash string (for example, `"sha256-..."`).
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        hash: Option<String>,
+        /**
+        The hash report subtype (currently `"subresource"`).
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        r#type: Option<CspHashReportType>,
+        /**
+        The Fetch request destination of the subresource (currently `"script"`).
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        destination: Option<RequestDestination>,
     },
     /**
     Content Security Policy Violation Reports
@@ -858,6 +910,26 @@ pub enum ReportBody {
         */
         #[serde(rename = "status_code")]
         status_code: Option<u16>,
+    },
+    /**
+    Declarative Performance Observer Reports
+
+    Experimental Chromium report type (`Performance-Observer` header, Origin
+    Trial through M161). Because individual entry shapes are still evolving,
+    `entries` is kept as raw JSON values.
+
+    Browser Implementations:
+    - Chromium (content):
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/content/browser/declarative_performance_observer/declarative_performance_observer.cc>
+    - Gecko (Firefox): Not implemented
+    - WebKit (Safari): Not implemented
+    */
+    PerformanceObserver {
+        /**
+        Buffered performance entries (such as `navigation`, `visibility-state`,
+        `mark`, `largest-contentful-paint`, and `session-end`).
+        */
+        entries: Vec<serde_json::Value>,
     },
     /**
     Permissions Policy Violation Reports
@@ -1548,5 +1620,59 @@ mod tests {
                 ),
             }
         );
+    }
+
+    #[test]
+    fn test_deserialize_csp_hash_report() {
+        let json = json!({
+            "type": "csp-hash",
+            "body": {
+                "destination": "script",
+                "documentURL": "https://aspects-gives-trustees-zones.trycloudflare.com/",
+                "hash": "sha256-V+IwSPiGaky+rfQm4qRZUEwnC8GfBIylb7aNJio7Up4=",
+                "subresourceURL": "https://aspects-gives-trustees-zones.trycloudflare.com/assets/index-B6y0sPGk.js",
+                "type": "subresource"
+            }
+        });
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::CspHash {
+                document_url: Some(StrippedUrl::Url(
+                    Url::parse("https://aspects-gives-trustees-zones.trycloudflare.com/").unwrap()
+                )),
+                subresource_url: Some(StrippedUrl::Url(
+                    Url::parse(
+                        "https://aspects-gives-trustees-zones.trycloudflare.com/assets/index-B6y0sPGk.js"
+                    )
+                    .unwrap()
+                )),
+                hash: Some("sha256-V+IwSPiGaky+rfQm4qRZUEwnC8GfBIylb7aNJio7Up4=".to_string()),
+                r#type: Some(CspHashReportType::Subresource),
+                destination: Some(RequestDestination::Script),
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_performance_observer_report() {
+        let json = json!({
+            "type": "performance-observer",
+            "body": {
+                "entries": [
+                    {
+                        "duration": 0,
+                        "entryType": "mark",
+                        "name": "site-with-violations-mark",
+                        "startTime": 81.5
+                    }
+                ]
+            }
+        });
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert!(matches!(
+            report_body,
+            ReportBody::PerformanceObserver { entries } if entries.len() == 1
+        ));
     }
 }

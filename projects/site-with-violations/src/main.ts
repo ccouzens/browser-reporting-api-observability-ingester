@@ -66,6 +66,9 @@ fetch("https://example.com/").catch((err) => {
 	console.log("connect-src fetch error:", err);
 });
 
+// Trigger a performance.mark entry for Declarative Performance Observer.
+performance.mark("site-with-violations-mark");
+
 // Trigger a deprecation report (not blocked by Permissions-Policy: unload=()).
 try {
 	const xhr = new XMLHttpRequest();
