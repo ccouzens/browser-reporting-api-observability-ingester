@@ -13,15 +13,49 @@ const noCoepMiddleware: Connect.NextHandleFunction = (req, res, next) => {
 	next();
 };
 
+const documentPolicyReportOnlyMiddleware: Connect.NextHandleFunction = (
+	req,
+	res,
+	next,
+) => {
+	if (req.url === "/document-policy-ro.html") {
+		res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
+		res.setHeader("Document-Policy", "js-profiling");
+		res.setHeader(
+			"Document-Policy-Report-Only",
+			"js-profiling=?0;report-to=default",
+		);
+		res.setHeader("Reporting-Endpoints", 'default="/reports"');
+		res.setHeader("Content-Type", "text/html; charset=utf-8");
+		res.end(`<!DOCTYPE html>
+<title>document-policy-ro</title>
+<p>Document Policy report-only</p>
+<script>
+if ("Profiler" in globalThis) {
+	try {
+		const profiler = new globalThis.Profiler({ sampleInterval: 10, maxBufferSize: 100 });
+		profiler.stop().catch(() => {});
+	} catch (err) {
+		console.log("profiler ro error:", err);
+	}
+}
+</script>`);
+		return;
+	}
+	next();
+};
+
 export default defineConfig({
 	plugins: [
 		{
 			name: "no-coep-page",
 			configureServer(server) {
 				server.middlewares.use(noCoepMiddleware);
+				server.middlewares.use(documentPolicyReportOnlyMiddleware);
 			},
 			configurePreviewServer(server) {
 				server.middlewares.use(noCoepMiddleware);
+				server.middlewares.use(documentPolicyReportOnlyMiddleware);
 			},
 		},
 	],
@@ -49,7 +83,7 @@ export default defineConfig({
 				'same-origin; report-to="default"',
 			"Document-Isolation-Policy-Report-Only":
 				'isolate-and-require-corp; report-to="default"',
-			"Document-Policy-Report-Only": "sync-xhr=?0;report-to=default",
+			"Document-Policy": "js-profiling=?0;report-to=default",
 			"Integrity-Policy-Report-Only":
 				"blocked-destinations=(script style), endpoints=(default)",
 			NEL: JSON.stringify({

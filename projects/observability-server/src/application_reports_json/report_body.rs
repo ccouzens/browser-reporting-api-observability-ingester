@@ -1,8 +1,8 @@
 use super::{
     BlockedUrl, CoepViolationType, ConnectionAllowlistConnection, CoopPolicy, CoopViolationType,
-    CrashReason, CspDirective, CspHashReportType, Disposition, DocumentVisibilityState, HttpMethod,
-    NetworkErrorPhase, NetworkErrorProtocol, NetworkErrorType, PermissionsPolicyFeature,
-    RequestDestination, StrippedUrl,
+    CrashReason, CspDirective, CspHashReportType, Disposition, DocumentPolicyFeature,
+    DocumentVisibilityState, HttpMethod, NetworkErrorPhase, NetworkErrorProtocol, NetworkErrorType,
+    PermissionsPolicyFeature, RequestDestination, StrippedUrl,
     serde_helpers::{anticipated_removal_timestamp, empty_string_as_none},
 };
 use serde::{Deserialize, Serialize};
@@ -670,6 +670,56 @@ pub enum ReportBody {
         The kind of DIP violation (currently `"corp"`).
         */
         r#type: CoepViolationType,
+    },
+    /**
+    Document Policy Violation Reports
+
+    Chromium emits `document-policy-violation` reports when a page attempts to
+    use a feature disallowed by an active (`Document-Policy`) or report-only
+    (`Document-Policy-Report-Only`) Document Policy.
+
+    Specifications & Documentation:
+    - <https://w3c.github.io/webappsec-permissions-policy/document-policy.html#reporting>
+
+    Browser Implementations:
+    - Chromium (Blink / content):
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/third_party/blink/renderer/core/frame/document_policy_violation_report_body.idl>
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/third_party/blink/renderer/core/frame/document_policy_violation_report_body.cc>
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/content/browser/network/reporting_service_proxy.cc#207>
+    - Gecko (Firefox): Not implemented
+    - WebKit (Safari): Not implemented
+    */
+    DocumentPolicyViolation {
+        /**
+        The Document Policy feature identifier that was violated.
+
+        Chromium sends `"policyId"` in network POST payloads and `"featureId"`
+        in `ReportingObserver` objects.
+        */
+        #[serde(alias = "policyId")]
+        feature_id: DocumentPolicyFeature,
+        /**
+        If known, the file where the violation occurred, or null otherwise.
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        source_file: Option<StrippedUrl>,
+        /**
+        If known, the line number in `sourceFile`, or null otherwise.
+        */
+        line_number: Option<u32>,
+        /**
+        If known, the column number in `sourceFile`, or null otherwise.
+        */
+        column_number: Option<u32>,
+        /**
+        Whether the violated policy was enforced (`"enforce"`) or report-only
+        (`"report"`).
+        */
+        disposition: Disposition,
+        /**
+        A human-readable description of the violation, when present.
+        */
+        message: Option<String>,
     },
     /**
     Integrity Policy Violation Reports
@@ -1650,6 +1700,41 @@ mod tests {
                 hash: Some("sha256-V+IwSPiGaky+rfQm4qRZUEwnC8GfBIylb7aNJio7Up4=".to_string()),
                 r#type: Some(CspHashReportType::Subresource),
                 destination: Some(RequestDestination::Script),
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_document_policy_violation_report() {
+        let json = json!({
+            "type": "document-policy-violation",
+            "body": {
+                "columnNumber": 2,
+                "disposition": "enforce",
+                "lineNumber": 50,
+                "message": "Document policy violation: js-profiling is not allowed in this document.",
+                "policyId": "js-profiling",
+                "sourceFile": "https://zoo-consulting-chat-invite.trycloudflare.com/assets/index-DPJ__-S5.js"
+            }
+        });
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::DocumentPolicyViolation {
+                feature_id: DocumentPolicyFeature::JsProfiling,
+                source_file: Some(StrippedUrl::Url(
+                    Url::parse(
+                        "https://zoo-consulting-chat-invite.trycloudflare.com/assets/index-DPJ__-S5.js"
+                    )
+                    .unwrap()
+                )),
+                line_number: Some(50),
+                column_number: Some(2),
+                disposition: Disposition::Enforce,
+                message: Some(
+                    "Document policy violation: js-profiling is not allowed in this document."
+                        .to_string()
+                ),
             }
         );
     }

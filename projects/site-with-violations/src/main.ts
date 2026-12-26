@@ -69,6 +69,27 @@ fetch("https://example.com/").catch((err) => {
 // Trigger a performance.mark entry for Declarative Performance Observer.
 performance.mark("site-with-violations-mark");
 
+// Trigger a document-policy-violation report (enforced js-profiling=?0).
+if ("Profiler" in globalThis) {
+	try {
+		const ProfilerCtor = (
+			globalThis as typeof globalThis & {
+				Profiler: new (options: {
+					sampleInterval: number;
+					maxBufferSize: number;
+				}) => { stop: () => Promise<unknown> };
+			}
+		).Profiler;
+		const profiler = new ProfilerCtor({
+			sampleInterval: 10,
+			maxBufferSize: 100,
+		});
+		profiler.stop().catch(() => {});
+	} catch (err) {
+		console.log("profiler error:", err);
+	}
+}
+
 // Trigger a deprecation report (not blocked by Permissions-Policy: unload=()).
 try {
 	const xhr = new XMLHttpRequest();

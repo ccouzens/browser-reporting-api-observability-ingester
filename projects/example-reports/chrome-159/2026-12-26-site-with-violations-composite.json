@@ -340,6 +340,20 @@
 			"type": "csp-hash",
 			"url": "https://aspects-gives-trustees-zones.trycloudflare.com/",
 			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 12349,
+			"body": {
+				"columnNumber": 2,
+				"disposition": "enforce",
+				"lineNumber": 50,
+				"message": "Document policy violation: js-profiling is not allowed in this document.",
+				"policyId": "js-profiling",
+				"sourceFile": "https://zoo-consulting-chat-invite.trycloudflare.com/assets/index-DPJ__-S5.js"
+			},
+			"type": "document-policy-violation",
+			"url": "https://zoo-consulting-chat-invite.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		}
 	],
 	"headersDistinct": {
