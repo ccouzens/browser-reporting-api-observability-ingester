@@ -1,0 +1,47 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": {
+		"type": "csp-violation",
+		"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+		"body": {
+			"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"disposition": "report",
+			"referrer": "",
+			"effectiveDirective": "connect-src",
+			"blockedURL": "https://example.com:443/",
+			"originalPolicy": "script-src 'self'; connect-src 'self'; report-to default",
+			"statusCode": 200,
+			"sample": "",
+			"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com:443/assets/index-CyrLYhnn.js",
+			"lineNumber": 44,
+			"columnNumber": 6
+		}
+	},
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15"
+		],
+		"content-length": ["512"],
+		"accept": ["*/*"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en;q=0.90"],
+		"cache-control": ["max-age=0"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["85dc9be2-4d6d-403f-8338-79d7ba7f633e"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["close"],
+		"content-type": ["application/csp-report"],
+		"origin": ["null"],
+		"referer": ["https://pour-knitting-glen-experts.trycloudflare.com/"],
+		"sec-fetch-dest": ["empty"],
+		"sec-fetch-mode": ["no-cors"],
+		"sec-fetch-site": ["same-origin"],
+		"x-forwarded-proto": ["https"]
+	}
+}

@@ -1,0 +1,317 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": [
+		{
+			"age": 59367,
+			"body": {
+				"blockedURL": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+				"destination": "image",
+				"disposition": "reporting",
+				"type": "corp"
+			},
+			"type": "coep",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59528,
+			"body": {
+				"connection": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+				"disposition": "report"
+			},
+			"type": "connection-allowlist",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59504,
+			"body": {
+				"blockedURL": "data",
+				"columnNumber": 12,
+				"disposition": "enforce",
+				"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"effectiveDirective": "img-src",
+				"lineNumber": 22,
+				"originalPolicy": "img-src 'self' https://www.gstatic.com https://ichef.bbci.co.uk/; report-to default",
+				"referrer": "",
+				"sample": "",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"statusCode": 200
+			},
+			"type": "csp-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 24801,
+			"body": {
+				"disposition": "reporting",
+				"effectivePolicy": "same-origin-plus-coep",
+				"nextResponseURL": "https://www.bbc.co.uk/",
+				"type": "navigation-from-response"
+			},
+			"type": "coop",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59504,
+			"body": {
+				"blockedURL": "inline",
+				"columnNumber": 11,
+				"disposition": "report",
+				"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"effectiveDirective": "script-src-elem",
+				"lineNumber": 19,
+				"originalPolicy": "script-src 'self'; connect-src 'self'; report-to default",
+				"referrer": "",
+				"sample": "",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"statusCode": 200
+			},
+			"type": "csp-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59387,
+			"body": {
+				"blockedURL": "https://example.com/",
+				"destination": "iframe",
+				"disposition": "reporting",
+				"type": "corp"
+			},
+			"type": "coep",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59504,
+			"body": {
+				"blockedURL": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js",
+				"destination": "script",
+				"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"reportOnly": true
+			},
+			"type": "integrity-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59422,
+			"body": {
+				"columnNumber": 1,
+				"disposition": "enforce",
+				"lineNumber": 10,
+				"message": "Permissions policy violation: unload is not allowed in this document.",
+				"policyId": "unload",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js"
+			},
+			"type": "permissions-policy-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59420,
+			"body": {
+				"columnNumber": 11,
+				"id": "NavigatorVibrate",
+				"lineNumber": 47,
+				"message": "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js"
+			},
+			"type": "intervention",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59421,
+			"body": {
+				"blockedURL": "https://example.com/",
+				"columnNumber": 1,
+				"disposition": "report",
+				"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"effectiveDirective": "connect-src",
+				"lineNumber": 44,
+				"originalPolicy": "script-src 'self'; connect-src 'self'; report-to default",
+				"referrer": "",
+				"sample": "",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js",
+				"statusCode": 200
+			},
+			"type": "csp-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59421,
+			"body": {
+				"blockedURL": "eval",
+				"columnNumber": 41,
+				"disposition": "report",
+				"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"effectiveDirective": "script-src",
+				"lineNumber": 40,
+				"originalPolicy": "script-src 'self'; connect-src 'self'; report-to default",
+				"referrer": "",
+				"sample": "",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js",
+				"statusCode": 200
+			},
+			"type": "csp-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59420,
+			"body": {
+				"blockedURL": "blob",
+				"disposition": "enforce",
+				"documentURL": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"effectiveDirective": "img-src",
+				"originalPolicy": "img-src 'self' https://www.gstatic.com https://ichef.bbci.co.uk/; report-to default",
+				"referrer": "",
+				"sample": "",
+				"statusCode": 200
+			},
+			"type": "csp-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 21733,
+			"body": {
+				"columnNumber": 38,
+				"disposition": "reporting",
+				"effectivePolicy": "same-origin-plus-coep",
+				"initialPopupURL": "https://www.bbc.co.uk/",
+				"lineNumber": 32,
+				"openeeURL": "",
+				"property": "closed",
+				"sourceFile": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js",
+				"type": "access-from-coop-page-to-openee"
+			},
+			"type": "coop",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59387,
+			"body": {
+				"blockedURL": "https://example.com/",
+				"destination": "iframe",
+				"disposition": "enforce",
+				"type": "corp"
+			},
+			"type": "coep",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59349,
+			"body": {
+				"allowAttribute": "geolocation *",
+				"disposition": "enforce",
+				"message": "Potential permissions policy violation: geolocation is not allowed in this document.",
+				"policyId": "geolocation",
+				"srcAttribute": "https://example.com/"
+			},
+			"type": "potential-permissions-policy-violation",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59366,
+			"body": {
+				"blockedURL": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+				"destination": "image",
+				"disposition": "enforce",
+				"type": "corp"
+			},
+			"type": "coep",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59366,
+			"body": {
+				"blockedURL": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+				"destination": "image",
+				"disposition": "reporting",
+				"type": "corp"
+			},
+			"type": "dip",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59429,
+			"body": {
+				"elapsed_time": 99,
+				"method": "GET",
+				"phase": "application",
+				"protocol": "h2",
+				"referrer": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"sampling_fraction": 1,
+				"server_ip": "104.16.230.132",
+				"status_code": 200,
+				"type": "ok"
+			},
+			"type": "network-error",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/assets/index-CyrLYhnn.js",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59291,
+			"body": {
+				"elapsed_time": 53,
+				"method": "GET",
+				"phase": "application",
+				"protocol": "h2",
+				"referrer": "https://pour-knitting-glen-experts.trycloudflare.com/",
+				"sampling_fraction": 1,
+				"server_ip": "104.16.230.132",
+				"status_code": 404,
+				"type": "http.error"
+			},
+			"type": "network-error",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/favicon.ico",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 54670,
+			"body": {
+				"crash_report_api": {},
+				"is_top_level": true,
+				"reason": "unresponsive",
+				"stack": "Website owner has not opted in for JS call stacks in crash reports.",
+				"visibility_state": "hidden"
+			},
+			"type": "crash",
+			"url": "https://pour-knitting-glen-experts.trycloudflare.com/",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		}
+	],
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		],
+		"content-length": ["10254"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en-US;q=0.9,en;q=0.8"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["85dc9be2-4d6d-403f-8338-79d7ba7f633e"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["close"],
+		"content-type": ["application/reports+json"],
+		"origin": ["https://pour-knitting-glen-experts.trycloudflare.com"],
+		"priority": ["u=4, i"],
+		"x-forwarded-proto": ["https"]
+	}
+}

@@ -576,6 +576,50 @@ pub enum ReportBody {
         column_number: Option<u32>,
     },
     /**
+    Document-Isolation-Policy (DIP) Violation Reports
+
+    DIP violation reports indicate that a subresource request from a document
+    with a `Document-Isolation-Policy` or `Document-Isolation-Policy-Report-Only`
+    header failed a `Cross-Origin-Resource-Policy` check.
+
+    Specifications & Documentation:
+    - <https://wicg.github.io/document-isolation-policy/>
+
+    Browser Implementations:
+    - Chromium (content):
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/content/browser/security/dip/document_isolation_policy_reporter.cc>
+    - Gecko (Firefox): Not implemented
+    - WebKit (Safari):
+      - <https://github.com/WebKit/WebKit/blob/68717c460405b4499a2c9317aa4be7b2ded8bb80/Source/WebCore/loader/DocumentIsolationPolicy.cpp>
+    */
+    Dip {
+        /**
+        The URL of the blocked resource, stripped for use in reports.
+        */
+        #[serde(
+            default,
+            rename = "blockedURL",
+            deserialize_with = "empty_string_as_none"
+        )]
+        blocked_url: Option<StrippedUrl>,
+        /**
+        The Fetch request destination of the blocked resource (for example,
+        `"image"` or `"script"`), when applicable.
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        destination: Option<RequestDestination>,
+        /**
+        Whether the violated DIP policy was enforced (`"enforce"`) or
+        report-only (`"reporting"`).
+        */
+        #[serde(with = "super::disposition::enforce_or_reporting")]
+        disposition: Disposition,
+        /**
+        The kind of DIP violation (currently `"corp"`).
+        */
+        r#type: CoepViolationType,
+    },
+    /**
     Integrity Policy Violation Reports
 
     Integrity violation reports indicate that a document attempted to load a
@@ -904,6 +948,63 @@ pub enum ReportBody {
         (Blink extension, not in the W3C specification).
 
         - <https://developer.mozilla.org/en-US/docs/Web/API/PermissionsPolicyViolationReport#message>
+        */
+        message: Option<String>,
+    },
+    /**
+    Potential Permissions Policy Violation Reports
+
+    Chromium emits `potential-permissions-policy-violation` reports when an
+    `<iframe>`'s `allow` attribute or similar configuration would violate a
+    `Permissions-Policy` header even before a feature call fails.
+
+    Specifications & Documentation:
+    - <https://w3c.github.io/webappsec-permissions-policy/#reporting>
+
+    Browser Implementations:
+    - Chromium (Blink):
+      - <https://chromium.googlesource.com/chromium/src/+/65b9e8130b9d85e8140b47d2c46c6138d63d6b63/third_party/blink/renderer/core/frame/local_dom_window.cc#L714-L746>
+    - Gecko (Firefox): Not implemented
+    - WebKit (Safari): Not implemented
+    */
+    PotentialPermissionsPolicyViolation {
+        /**
+        The string identifying the policy-controlled feature whose policy would
+        be violated.
+        */
+        #[serde(alias = "policyId")]
+        feature_id: PermissionsPolicyFeature,
+        /**
+        If known, the file where the potential violation occurred, or null
+        otherwise.
+        */
+        #[serde(default, deserialize_with = "empty_string_as_none")]
+        source_file: Option<StrippedUrl>,
+        /**
+        If known, the line number in `sourceFile`, or null otherwise.
+        */
+        line_number: Option<u32>,
+        /**
+        If known, the column number in `sourceFile`, or null otherwise.
+        */
+        column_number: Option<u32>,
+        /**
+        Whether the policy was enforced (`"enforce"`) or report-only (`"report"`).
+        */
+        disposition: Disposition,
+        /**
+        The value of the offending `<iframe>`'s `allow` attribute, when
+        applicable.
+        */
+        allow_attribute: Option<String>,
+        /**
+        The value of the offending `<iframe>`'s `src` attribute, when
+        applicable.
+        */
+        src_attribute: Option<String>,
+        /**
+        A human-readable description of the potential violation (Blink
+        extension).
         */
         message: Option<String>,
     },
@@ -1386,6 +1487,65 @@ mod tests {
                 source_file: None,
                 line_number: None,
                 column_number: None,
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_dip_report() {
+        let json = json!({
+            "type": "dip",
+            "body": {
+                "blockedURL": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp",
+                "destination": "image",
+                "disposition": "reporting",
+                "type": "corp"
+            }
+        });
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::Dip {
+                blocked_url: Some(StrippedUrl::Url(
+                    Url::parse(
+                        "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f7aa/live/4587b770-f978-11f1-857b-116d6e26972c.jpg.webp"
+                    )
+                    .unwrap()
+                )),
+                destination: Some(RequestDestination::Other("image".to_string())),
+                disposition: Disposition::Report,
+                r#type: CoepViolationType::Corp,
+            }
+        );
+    }
+
+    #[test]
+    fn test_deserialize_potential_permissions_policy_violation_report() {
+        let json = json!({
+            "type": "potential-permissions-policy-violation",
+            "body": {
+                "allowAttribute": "geolocation *",
+                "disposition": "enforce",
+                "message": "Potential permissions policy violation: geolocation is not allowed in this document.",
+                "policyId": "geolocation",
+                "srcAttribute": "https://example.com/"
+            }
+        });
+        let report_body: ReportBody = serde_json::from_value(json).unwrap();
+        assert_eq!(
+            report_body,
+            ReportBody::PotentialPermissionsPolicyViolation {
+                feature_id: PermissionsPolicyFeature::Geolocation,
+                source_file: None,
+                line_number: None,
+                column_number: None,
+                disposition: Disposition::Enforce,
+                allow_attribute: Some("geolocation *".to_string()),
+                src_attribute: Some("https://example.com/".to_string()),
+                message: Some(
+                    "Potential permissions policy violation: geolocation is not allowed in this document."
+                        .to_string()
+                ),
             }
         );
     }
