@@ -57,7 +57,7 @@ addEventListener("click", (event) => {
 // Trigger report-only CSP eval and connect-src violations on load.
 try {
 	// biome-ignore lint/security/noGlobalEval: intentionally triggers a CSP-RO eval violation
-	console.log("eval result:", eval("1 + 1"));
+	console.log("eval result:", globalThis.eval("1 + 1"));
 } catch (err) {
 	console.log("eval error:", err);
 }
