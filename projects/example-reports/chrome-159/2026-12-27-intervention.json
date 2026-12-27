@@ -4,17 +4,16 @@
 	"method": "POST",
 	"body": [
 		{
-			"age": 12230,
+			"age": 59263,
 			"body": {
 				"columnNumber": 20,
-				"disposition": "report",
-				"lineNumber": 7,
-				"message": "Document policy violation: js-profiling is not allowed in this document.",
-				"policyId": "js-profiling",
-				"sourceFile": "https://zoo-consulting-chat-invite.trycloudflare.com/document-policy-ro.html"
+				"id": "NavigatorVibrate",
+				"lineNumber": 1,
+				"message": "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.",
+				"sourceFile": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/intervention.mts"
 			},
-			"type": "document-policy-violation",
-			"url": "https://zoo-consulting-chat-invite.trycloudflare.com/document-policy-ro.html",
+			"type": "intervention",
+			"url": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/intervention.html",
 			"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		}
 	],
@@ -23,18 +22,18 @@
 		"user-agent": [
 			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 		],
-		"content-length": ["520"],
+		"content-length": ["562"],
 		"accept-encoding": ["gzip"],
 		"accept-language": ["en-GB,en-US;q=0.9,en;q=0.8"],
 		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
 		"cf-ew-via": ["15"],
 		"cf-ipcountry": ["GB"],
 		"cf-visitor": ["{\"scheme\":\"https\"}"],
-		"cf-warp-tag-id": ["49b44ad6-8c0b-4b37-9d4d-fd5948005c12"],
+		"cf-warp-tag-id": ["c4f20b4f-bf1a-4ba5-aa11-cab1bd82caa0"],
 		"cf-worker": ["trycloudflare.com"],
-		"connection": ["close"],
+		"connection": ["keep-alive"],
 		"content-type": ["application/reports+json"],
-		"origin": ["https://zoo-consulting-chat-invite.trycloudflare.com"],
+		"origin": ["https://ricky-oval-clip-inventory.trycloudflare.com"],
 		"priority": ["u=4, i"],
 		"x-forwarded-proto": ["https"]
 	}

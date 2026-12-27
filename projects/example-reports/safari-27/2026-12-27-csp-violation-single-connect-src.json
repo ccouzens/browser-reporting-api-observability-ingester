@@ -1,0 +1,47 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": {
+		"type": "csp-violation",
+		"url": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/csp-violation.html",
+		"body": {
+			"documentURL": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/csp-violation.html",
+			"disposition": "report",
+			"referrer": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/csp-violation.html",
+			"effectiveDirective": "connect-src",
+			"blockedURL": "https://ricky-oval-clip-inventory.trycloudflare.com:443/assets/ok.txt",
+			"originalPolicy": "script-src 'self'; connect-src 'none'; report-to default",
+			"statusCode": 200,
+			"sample": ""
+		}
+	},
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Safari/605.1.15"
+		],
+		"content-length": ["549"],
+		"accept": ["*/*"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en;q=0.9"],
+		"cache-control": ["max-age=0"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["c4f20b4f-bf1a-4ba5-aa11-cab1bd82caa0"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["keep-alive"],
+		"content-type": ["application/csp-report"],
+		"origin": ["null"],
+		"priority": ["u=7, i"],
+		"referer": [
+			"https://ricky-oval-clip-inventory.trycloudflare.com/tests/csp-violation.html"
+		],
+		"sec-fetch-dest": ["empty"],
+		"sec-fetch-mode": ["no-cors"],
+		"sec-fetch-site": ["same-origin"],
+		"x-forwarded-proto": ["https"]
+	}
+}
