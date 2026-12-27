@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+	<title>Blue rectangle for LCP testing</title>
+	<rect width="400" height="300" fill="#2563eb"/>
+	<text x="200" y="155" font-family="system-ui, sans-serif" font-size="24" fill="white" text-anchor="middle">LCP test image</text>
+</svg>

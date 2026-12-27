@@ -8,7 +8,7 @@ format-check: format-check-biome format-check-just format-check-superhtml format
 typecheck: site-with-violations-typecheck exploratory-server-typecheck
 
 [parallel]
-build: site-with-violations-build observability-server-build
+build: observability-server-build
 
 [parallel]
 test: observability-server-test
@@ -36,11 +36,11 @@ format-check-just:
 
 [private]
 format-superhtml:
-    superhtml fmt projects/site-with-violations/*.html
+    superhtml fmt projects/site-with-violations/public/primary/index.html projects/site-with-violations/public/primary/tests/*.html projects/site-with-violations/public/cross-origin/*.html
 
 [private]
 format-check-superhtml:
-    superhtml fmt --check projects/site-with-violations/*.html
+    superhtml fmt --check projects/site-with-violations/public/primary/index.html projects/site-with-violations/public/primary/tests/*.html projects/site-with-violations/public/cross-origin/*.html
 
 [private]
 format-toml:
@@ -49,9 +49,6 @@ format-toml:
 [private]
 format-check-toml:
     tombi format --check .
-
-https-server:
-    cloudflared tunnel --url http://localhost:4173
 
 [private]
 [working-directory('projects/observability-server')]
@@ -86,31 +83,31 @@ observability-server:
 site-with-violations-and-exploratory-server: site-with-violations exploratory-server
 
 [parallel]
+site-with-violations-tunnel-and-exploratory-server: site-with-violations-tunnel exploratory-server
+
+[parallel]
 site-with-violations-and-observability-server: site-with-violations observability-server
 
 [private]
-[working-directory('projects/site-with-violations')]
-site-with-violations-dependencies:
+pnpm-dependencies:
     pnpm i --frozen-lockfile
 
 [private]
 [working-directory('./projects/site-with-violations')]
-site-with-violations-typecheck: site-with-violations-dependencies
-    tsc
-
-[private]
-[working-directory('projects/site-with-violations')]
-site-with-violations-build: site-with-violations-dependencies
-    pnpm exec vite build
+site-with-violations-typecheck: pnpm-dependencies
+    tsc -b --noEmit
 
 [working-directory('./projects/site-with-violations')]
-site-with-violations: site-with-violations-build
-    pnpm exec vite preview
+site-with-violations:
+    node src/server.mts
+
+[working-directory('./projects/site-with-violations')]
+site-with-violations-tunnel:
+    node src/server.mts --tunnel
 
 [private]
 [working-directory('projects/exploratory-server')]
-exploratory-server-typecheck:
-    pnpm i --frozen-lockfile
+exploratory-server-typecheck: pnpm-dependencies
     tsc
 
 [working-directory('projects/exploratory-server')]

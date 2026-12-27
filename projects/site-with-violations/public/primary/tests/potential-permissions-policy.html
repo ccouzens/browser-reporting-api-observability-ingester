@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset=UTF-8>
+		<title>potential-permissions-policy-violation</title>
+		<link rel=stylesheet href=../style.css>
+	</head>
+	<body class=test-body>
+		<p>Embeds a cross-origin iframe with <code>allow="geolocation *"</code>
+			when policy disallows it.</p>
+		<iframe src="{{CROSS_ORIGIN_URL}}/page.html"
+		        allow="geolocation *"
+		        title="Potential permissions policy test"
+		        width=200
+		        height=30
+		></iframe>
+	</body>
+</html>

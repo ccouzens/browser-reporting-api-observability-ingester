@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset=UTF-8>
+		<meta name=viewport
+		      content="width=device-width"
+		>
+		<title>site-with-violations</title>
+		<link rel=stylesheet href=style.css>
+		<script type=module src=tests/coop.mts></script>
+		<script type=module src=tests/performance-observer.mts></script>
+		<script type=module src=tests/crash.mts></script>
+	</head>
+	<body>
+		<h1>Demo site with violations</h1>
+		<p>
+			Each iframe runs on its own route with isolated HTTP headers so policies
+			do not interfere with one another. Top-level-only reports (COOP
+			report-only, Declarative Performance Observer, and crash buttons) run
+			directly on this page.
+		</p>
+
+		<h2>Cross-Origin-Opener-Policy (report-only)</h2>
+		<p>
+			Opens a popup on the second origin (<code>{{CROSS_ORIGIN_URL}}/popup.html</code>)
+			under <code>Cross-Origin-Opener-Policy-Report-Only: same-origin</code>.
+		</p>
+		<p>
+			<button type="button" id=windowopen>Open popup</button>
+			<button type="button" id=windowaccess>Access popup</button>
+		</p>
+
+		<h2>Crash reports</h2>
+		<p>
+			<button type="button" id=unresponsive>Unresponsive</button>
+			<button type="button" id=oom>Out of memory</button>
+		</p>
+
+		<h2>Declarative Performance Observer (Chromium experimental)</h2>
+		<p>
+			To capture <code>performance-observer</code>
+			reports (<code>navigation</code>, <code>mark</code>,
+			<code>visibility-state</code>, and
+			<code>largest-contentful-paint</code>), enable
+			<strong>Declarative Performance Observer</strong>
+			in
+			<code>chrome://flags</code>
+			(or join the Origin Trial, active through
+			Chrome 161), reload this page, then switch tabs or navigate away to flush
+			the report.
+		</p>
+		<img src=assets/lcp.svg alt="Blue rectangle for LCP testing" width=400 height=300>
+
+		<h2>Isolated iframe tests</h2>
+		<div class=test-grid>
+			<section class=test-card>
+				<h3>csp-violation</h3>
+				<iframe src=tests/csp-violation.html
+				        title="CSP violation test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>csp-hash</h3>
+				<iframe src=tests/csp-hash.html
+				        title="CSP hash test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>integrity-violation (report-only)</h3>
+				<iframe src=tests/integrity-violation-report.html
+				        title="Integrity violation report-only test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>integrity-violation (enforce)</h3>
+				<iframe src=tests/integrity-violation-enforce.html
+				        title="Integrity violation enforce test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>coep (corp)</h3>
+				<iframe src=tests/coep-corp.html
+				        title="COEP CORP test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>coep (navigation)</h3>
+				<iframe src=tests/coep-navigation.html
+				        title="COEP navigation test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>coep (worker initialization)</h3>
+				<iframe src=tests/coep-worker.html
+				        title="COEP worker initialization test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>dip (report-only)</h3>
+				<iframe src=tests/dip-report.html
+				        title="DIP report-only test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>dip (enforce)</h3>
+				<iframe src=tests/dip-enforce.html
+				        title="DIP enforce test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>connection-allowlist (report-only)</h3>
+				<iframe src=tests/connection-allowlist-report.html
+				        title="Connection Allowlist report-only test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>connection-allowlist (enforce)</h3>
+				<iframe src=tests/connection-allowlist-enforce.html
+				        title="Connection Allowlist enforce test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>document-policy-violation (enforce)</h3>
+				<iframe src=tests/document-policy-enforce.html
+				        title="Document Policy enforce test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>document-policy-violation (report-only)</h3>
+				<iframe src=tests/document-policy-report.html
+				        title="Document Policy report-only test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>permissions-policy-violation</h3>
+				<iframe src=tests/permissions-policy.html
+				        title="Permissions Policy violation test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>potential-permissions-policy-violation</h3>
+				<iframe src=tests/potential-permissions-policy.html
+				        title="Potential Permissions Policy violation test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>deprecation</h3>
+				<iframe src=tests/deprecation.html
+				        title="Deprecation test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>intervention</h3>
+				<iframe src=tests/intervention.html
+				        title="Intervention test"
+				></iframe>
+			</section>
+			<section class=test-card>
+				<h3>network-error (NEL)</h3>
+				<iframe src=tests/network-error.html
+				        title="Network Error Logging test"
+				></iframe>
+			</section>
+		</div>
+	</body>
+</html>

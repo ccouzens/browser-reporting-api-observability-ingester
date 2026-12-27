@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset=UTF-8>
+		<title>csp-violation</title>
+		<link rel=stylesheet href=../style.css>
+		<script type=module src=csp-violation.mts></script>
+	</head>
+	<body class=test-body>
+		<p>Triggers CSP <code>img-src</code>
+			(enforce) plus inline, <code>eval</code>, and <code>connect-src</code>
+			(report-only) same-origin violations.</p>
+		<img src=../assets/pixel.png alt="blocked pixel" width=1 height=1>
+		<script>
+			console.log("inline script for CSP-RO");
+		</script>
+	</body>
+</html>

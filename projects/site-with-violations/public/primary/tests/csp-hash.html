@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset=UTF-8>
+		<title>csp-hash</title>
+		<link rel=stylesheet href=../style.css>
+		<script type=module src=csp-hash.mts></script>
+		<script type=module src="{{CROSS_ORIGIN_URL}}/script.mjs"></script>
+	</head>
+	<body class=test-body>
+		<p>Loads a same-origin script and a cross-origin no-CORS script under <code>'report-sha256'</code>.</p>
+	</body>
+</html>

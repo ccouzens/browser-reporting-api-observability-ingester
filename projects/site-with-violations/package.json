@@ -4,6 +4,6 @@
 	"version": "0.0.0",
 	"type": "module",
 	"devDependencies": {
-		"vite": "^8.3.6"
+		"@types/node": "^26.6.6"
 	}
 }
