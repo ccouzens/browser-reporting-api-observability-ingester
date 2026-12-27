@@ -88,6 +88,9 @@ const ROUTE_HEADERS: Record<string, (crossOriginUrl: string) => HeadersMap> = {
 	"/tests/potential-permissions-policy.html": () => ({
 		"Permissions-Policy": "geolocation=(); report-to=default",
 	}),
+	"/tests/coop-enforce.html": () => ({
+		"Cross-Origin-Opener-Policy": 'same-origin; report-to="default"',
+	}),
 };
 
 function proxyReports(

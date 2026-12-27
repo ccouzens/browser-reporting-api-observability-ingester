@@ -4,13 +4,25 @@
 	"method": "POST",
 	"body": [
 		{
-			"age": 18,
+			"age": 13,
 			"type": "integrity-violation",
-			"url": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation-report.html",
+			"url": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
 			"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
 			"body": {
-				"documentURL": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation-report.html",
-				"blockedURL": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation.mts",
+				"documentURL": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
+				"blockedURL": "https://plastics-contests-planning-coupons.trycloudflare.com/style.css",
+				"destination": "style",
+				"reportOnly": true
+			}
+		},
+		{
+			"age": 13,
+			"type": "integrity-violation",
+			"url": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+			"body": {
+				"documentURL": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
+				"blockedURL": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation.mts",
 				"destination": "script",
 				"reportOnly": true
 			}
@@ -18,11 +30,23 @@
 		{
 			"age": 11,
 			"type": "integrity-violation",
-			"url": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation-report.html",
+			"url": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
 			"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
 			"body": {
-				"documentURL": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation-report.html",
-				"blockedURL": "https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation.mts",
+				"documentURL": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
+				"blockedURL": "https://plastics-contests-planning-coupons.trycloudflare.com/style.css",
+				"destination": "style",
+				"reportOnly": true
+			}
+		},
+		{
+			"age": 11,
+			"type": "integrity-violation",
+			"url": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
+			"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+			"body": {
+				"documentURL": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html",
+				"blockedURL": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation.mts",
 				"destination": "script",
 				"reportOnly": true
 			}
@@ -33,7 +57,7 @@
 		"user-agent": [
 			"Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"
 		],
-		"content-length": ["1032"],
+		"content-length": ["2128"],
 		"accept": ["*/*"],
 		"accept-encoding": ["gzip"],
 		"accept-language": ["en-GB,en;q=0.9"],
@@ -41,13 +65,13 @@
 		"cf-ew-via": ["15"],
 		"cf-ipcountry": ["GB"],
 		"cf-visitor": ["{\"scheme\":\"https\"}"],
-		"cf-warp-tag-id": ["c4f20b4f-bf1a-4ba5-aa11-cab1bd82caa0"],
+		"cf-warp-tag-id": ["d717c6de-34b2-4c0e-b3bc-eb1c87d8abf3"],
 		"cf-worker": ["trycloudflare.com"],
 		"connection": ["keep-alive"],
 		"content-type": ["application/reports+json"],
-		"origin": ["https://ricky-oval-clip-inventory.trycloudflare.com"],
+		"origin": ["https://plastics-contests-planning-coupons.trycloudflare.com"],
 		"referer": [
-			"https://ricky-oval-clip-inventory.trycloudflare.com/tests/integrity-violation-report.html"
+			"https://plastics-contests-planning-coupons.trycloudflare.com/tests/integrity-violation-report.html"
 		],
 		"sec-fetch-dest": ["empty"],
 		"sec-fetch-mode": ["cors"],

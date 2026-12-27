@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset=UTF-8>
+		<title>coop (enforce)</title>
+		<link rel=stylesheet href=../style.css>
+		<script type=module src=coop.mts></script>
+	</head>
+	<body class=test-body>
+		<p><a href=../>Back to index</a></p>
+		<h1>COOP (enforce)</h1>
+		<p>
+			Opens a popup on the second origin (<code>{{CROSS_ORIGIN_URL}}/popup.html</code>)
+			under enforcing <code>Cross-Origin-Opener-Policy: same-origin</code>.
+		</p>
+		<p>
+			<button type="button" id=windowopen>Open popup</button>
+			<button type="button" id=windowaccess>Access popup</button>
+		</p>
+	</body>
+</html>
