@@ -1,0 +1,47 @@
+{
+	"pathname": "/reports",
+	"searchParams": [],
+	"method": "POST",
+	"body": [
+		{
+			"age": 59439,
+			"body": {
+				"connection": "https://stranger-casa-sheet-sailing.trycloudflare.com/ok.txt",
+				"disposition": "report"
+			},
+			"type": "connection-allowlist",
+			"url": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/connection-allowlist-report.html",
+			"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		},
+		{
+			"age": 59579,
+			"body": {
+				"connection": "https://stranger-casa-sheet-sailing.trycloudflare.com/pixel.png",
+				"disposition": "report"
+			},
+			"type": "connection-allowlist",
+			"url": "https://plastics-contests-planning-coupons.trycloudflare.com/tests/connection-allowlist-report.html",
+			"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		}
+	],
+	"headersDistinct": {
+		"host": ["localhost:4174"],
+		"user-agent": [
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+		],
+		"content-length": ["778"],
+		"accept-encoding": ["gzip"],
+		"accept-language": ["en-GB,en-US;q=0.9,en;q=0.8"],
+		"cdn-loop": ["cloudflare; loops=1; subreqs=1"],
+		"cf-ew-via": ["15"],
+		"cf-ipcountry": ["GB"],
+		"cf-visitor": ["{\"scheme\":\"https\"}"],
+		"cf-warp-tag-id": ["d717c6de-34b2-4c0e-b3bc-eb1c87d8abf3"],
+		"cf-worker": ["trycloudflare.com"],
+		"connection": ["keep-alive"],
+		"content-type": ["application/reports+json"],
+		"origin": ["https://plastics-contests-planning-coupons.trycloudflare.com"],
+		"priority": ["u=4, i"],
+		"x-forwarded-proto": ["https"]
+	}
+}
