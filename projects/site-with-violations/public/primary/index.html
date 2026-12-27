@@ -51,6 +51,17 @@
 		</p>
 		<img src=assets/lcp.svg alt="Blue rectangle for LCP testing" width=400 height=300>
 
+		<h2>Connection Allowlist (top-level)</h2>
+		<p>
+			In Chrome 159, <code>connection-allowlist</code>
+			reports did not flush
+			from same-origin iframes, so open these directly and wait ~60s:
+		</p>
+		<ul>
+			<li><a href=tests/connection-allowlist-report.html>connection-allowlist (report-only)</a></li>
+			<li><a href=tests/connection-allowlist-enforce.html>connection-allowlist (enforce)</a></li>
+		</ul>
+
 		<h2>Isolated iframe tests</h2>
 		<div class=test-grid>
 			<section class=test-card>
@@ -105,18 +116,6 @@
 				<h3>dip (enforce)</h3>
 				<iframe src=tests/dip-enforce.html
 				        title="DIP enforce test"
-				></iframe>
-			</section>
-			<section class=test-card>
-				<h3>connection-allowlist (report-only)</h3>
-				<iframe src=tests/connection-allowlist-report.html
-				        title="Connection Allowlist report-only test"
-				></iframe>
-			</section>
-			<section class=test-card>
-				<h3>connection-allowlist (enforce)</h3>
-				<iframe src=tests/connection-allowlist-enforce.html
-				        title="Connection Allowlist enforce test"
 				></iframe>
 			</section>
 			<section class=test-card>
